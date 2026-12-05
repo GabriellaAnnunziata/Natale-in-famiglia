@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Natale">
+<meta name="robots" content="noindex">
+<title>Natale in famiglia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d2e'/%3E%3Crect x='14' y='28' width='36' height='24' rx='3' fill='%23c8102e'/%3E%3Crect x='10' y='21' width='44' height='9' rx='3' fill='%23a50d26'/%3E%3Crect x='29' y='21' width='6' height='31' fill='%23e8b931'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, family occasion: warm but tidy
+   IDEA a gift tag and wrapping paper: each wish is a tag, reserving ties a ribbon on it
+   PICTURE pine-green band with a row of wrapped boxes and the countdown to Christmas
+   COLOUR pine green ground band, white cards, ribbon red accent, gold detail
+   TYPE DM Serif Display + Inter
+   LAYOUT band with title, me-picker and countdown; tabs; list column, form beside on laptop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#0b1a14);--card:light-dark(#ffffff,#13261e);--ink:light-dark(#14231c,#eef3ef);--mute:light-dark(#56665e,#a3b5ab);--line:light-dark(#dde3df,#264036);--pine:#0f3d2e;--red:light-dark(#c8102e,#ff5a6e);--gold:#e8b931;--soft:light-dark(#fbeef0,#3a1a20)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--pine);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 28px);position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-bottom:20px;position:relative;z-index:1}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "DM Serif Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+.sub{color:#cfe3d8;margin:6px 0 0}
+.count{text-align:right;white-space:nowrap}
+.count b{display:block;font:400 clamp(40px,7vw,64px)/1 "DM Serif Display",Georgia,serif;color:var(--gold)}
+.count span{color:#cfe3d8;font-size:14px}
+.boxes{display:block;width:100%;height:110px}
+.me{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.pin{color:#cfe3d8;font-size:13px}
+.pin b{color:var(--gold);letter-spacing:.08em}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 18px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:600 16px Inter,sans-serif;color:var(--mute);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:48px}
+@media(min-width:820px){.cols.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+h2{font:400 26px/1.15 "DM Serif Display",Georgia,serif;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tag img{width:100%;height:160px;object-fit:cover;display:block;background:var(--line)}
+.tag .b{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag .t{font-weight:600;overflow-wrap:anywhere}
+.tag a{color:var(--red);overflow-wrap:anywhere;font-size:14px}
+.tag .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:auto}
+.people{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.empty.big{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 20px;grid-column:1/-1}
+.empty.big b{color:var(--ink);font-size:17px}
+.empty.big span{max-width:34ch}
+.empty.big .btn{margin-top:8px}
+.eg{width:56px;height:56px;margin-bottom:4px}
+.empty{color:var(--mute);padding:24px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.note{font-size:14px;color:var(--mute)}
+.err{font-size:14px;color:var(--red)}
+.banner{background:var(--soft);border-radius:10px;padding:10px 14px;margin:16px 0 0;font-size:14px}
+.mine{display:grid;gap:10px}
+.mine .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 10px;font:500 13px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#14231c}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sum b{font:400 36px/1.1 "DM Serif Display",Georgia,serif}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:#2f7a55;border-radius:99px}
+.bar.over i{background:var(--red)}
+.over-t{color:var(--red);font-weight:600}
+.grp{padding:14px 0;border-bottom:1px solid var(--line)}
+.grp:last-child{border-bottom:0}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gh h3{margin:0;font:600 18px Inter,sans-serif}
+.h3{font:600 16px Inter,sans-serif;margin:20px 0 6px}
+#mine{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+#mine .grp{border:1px solid var(--line);border-radius:12px;padding:14px}
+#mine .grp.off{opacity:.75;border-style:dashed}
+#mine .it{grid-template-columns:minmax(0,1fr)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty.sm{padding:14px;margin-top:8px;font-size:15px}
+.empty .acts{justify-content:center;margin-top:10px}
+.ith{display:flex;align-items:flex-start;gap:12px}
+.ith .tx{flex:1;min-width:0}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+.lk{display:block;color:var(--red);font-size:14px;overflow-wrap:anywhere;margin-top:2px}
+.rm{background:none;border:0;padding:2px 0;color:var(--mute);font:500 13px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap;min-height:28px}
+.rm:hover,.rm:focus-visible{color:var(--red)}
+#mine .grp.late{border:2px solid var(--red)}
+.late-t{color:var(--red);font-size:14px;font-weight:500;margin:4px 0 0}
+.badge{font:500 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.link{background:none;border:0;color:var(--red);font:600 14px Inter,sans-serif;padding:10px 0 0;cursor:pointer;min-height:36px}
+.xform label{margin:8px 0 0;font-size:13px}
+.xform input{margin-top:4px}
+.mini{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);white-space:nowrap}
+.mini input{width:90px;padding:6px 8px}
+.ask{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.ask input{width:100px;padding:8px}
+.onb{position:fixed;inset:0;z-index:10;background:var(--pine);overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 6vh) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+.onb-card{background:var(--card);border-radius:16px;padding:clamp(20px,4vw,36px);width:100%;max-width:520px;box-shadow:0 0 0 6px var(--gold)}
+.onb-card h2{font-size:clamp(28px,5vw,36px)}
+.onb-card p{margin:0 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dots{display:flex;gap:6px;margin-bottom:16px}
+.dots i{width:28px;height:6px;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--red)}
+.code{display:inline-block;font:400 40px/1 "DM Serif Display",Georgia,serif;letter-spacing:.12em;color:var(--red);margin:4px 0 8px}
+.pinin{max-width:160px;font-size:24px;letter-spacing:.3em;text-align:center}
+@media(min-width:820px){#v-reg{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}}
+.bfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:340px}
+.dm{display:none}
+/* lunch section */
+.lw{display:grid;gap:16px;padding-bottom:48px}
+.lw2{display:grid;gap:16px}
+@media(min-width:820px){.lw2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pr .t,.am .t{font-weight:600;overflow-wrap:anywhere}
+.place{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.place .pic{display:block;width:100%;height:120px;background:var(--pine);padding:8px 0}
+.place .b{padding:16px 18px}
+.place.empty-p .b{text-align:center;color:var(--mute)}
+.place.empty-p b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:0}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font:400 22px/1.2 "DM Serif Display",Georgia,serif;overflow-wrap:anywhere}
+.props{display:grid;gap:0}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr .by{font-size:13px;color:var(--mute)}
+.pr .by b{color:var(--ink);font-weight:500}
+.addp{display:flex;gap:8px;margin-top:10px}
+.addp input{flex:1}
+.addp .btn{flex:none}
+.youbadge{font:500 12px Inter,sans-serif;color:#fff;background:var(--pine);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.chosen{font:500 12px Inter,sans-serif;color:#14231c;background:var(--gold);border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.news{background:var(--pine);color:#fff;border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.news h2{color:#fff;margin:0}
+.news p{margin:0;color:#e2efe7}
+.remind{border:2px solid var(--gold);background:light-dark(#fff8e1,#2c2510);border-radius:12px;padding:14px 16px}
+.remind h3{margin:0 0 6px;font:600 17px Inter,sans-serif}
+.remind ul{margin:0;padding-left:20px}
+.course{margin:14px 0 4px;font:600 14px Inter,sans-serif;color:var(--red)}
+.course:first-child{margin-top:0}
+.md{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.md .n{font:400 20px/1.25 "DM Serif Display",Georgia,serif;overflow-wrap:anywhere}
+.md .by{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.admin{border:2px dashed var(--red)}
+.admin h2 small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.ag{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ag label{margin-top:0}
+.am{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.am select{width:auto;max-width:100%;padding:6px 8px;font-size:15px}
+.am .ctl{justify-content:flex-end}
+.pub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:middle}
+.pa{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.like{display:inline-flex;align-items:center;gap:4px;font:600 14px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+button.like{background:none;border:1px solid var(--line);border-radius:99px;padding:0 10px;min-height:36px;cursor:pointer;color:var(--mute)}
+.like svg{fill:none;stroke:currentColor;stroke-width:2}
+button.like[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+button.like[aria-pressed=true] svg{fill:currentColor}
+.likes{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--red);margin-top:2px}
+.likes svg{fill:currentColor}
+.seg.big{width:max-content}
+.seg.big button{min-height:44px;padding:0 22px;font-size:16px}
+.rsvp .seg button[aria-pressed=true]{background:var(--pine);color:#fff}
+.plus1{margin-top:4px}
+.rrow{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.ck{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:500;font-size:16px;min-height:40px;cursor:pointer}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--red)}
+.rsvp-c{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;min-height:52px}
+.rsvp-c .note{text-decoration:underline;text-underline-offset:3px}
+.news.top{margin:16px 0 0}
+.lnote{background:var(--gold);color:#14231c;border-radius:10px;padding:10px 14px;margin:16px 0 0;font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lnote button{background:none;border:0;font:600 15px Inter,sans-serif;color:#14231c;text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--pine)}
+.gate .onb-card{text-align:center}
+@media(max-width:600px){.am>.ctl{grid-column:1/-1;justify-content:flex-start}.place .pic{height:100px}.facts dd{font-size:19px}.md .n{font-size:18px}.lw{padding-top:16px;padding-bottom:16px}}
+@media(max-width:600px){
+.mine .it{grid-template-columns:minmax(0,1fr)}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+header .wrap{padding-bottom:8px;gap:10px}
+h1{font-size:30px}
+.sub{font-size:14px;margin-top:2px}
+.me{margin-top:8px;font-size:15px}
+.count b{font-size:42px}
+.count span{font-size:13px}
+.boxes{height:52px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--card);border-top:1px solid var(--line);border-bottom:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav button{border-bottom:0;border-top:3px solid transparent;padding:8px 4px;font-size:13px;min-height:56px;line-height:1.2}
+nav button[aria-selected=true]{color:var(--red)}
+.dl{display:none}
+.dm{display:inline}
+main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.banner{margin-top:12px}
+.cols{gap:16px;padding-top:16px;padding-bottom:16px}
+h2{font-size:23px}
+.panel{padding:14px;border-radius:12px}
+#v-mia form{order:-1}
+.people{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chip{flex:none}
+.list{grid-template-columns:minmax(0,1fr)}
+.tag img{height:200px}
+#mine .grp{padding:12px}
+.seg button{min-height:40px}
+.sum b{font-size:30px}
+}
+</style>
+<script>
+/* Firebase is started by the module at the end of the page; the two app scripts wait for it here. */
+window.__fbReady=new Promise(r=>{window.__fbResolve=r});
+</script>
+</head><body>
+
+<div id="gate" class="gate" hidden>
+  <div class="onb-card">
+    <h2 id="gateT">Natale in famiglia</h2>
+    <p id="gateP">Per entrare apri l’app dal link che ti ha mandato la famiglia.</p>
+  </div>
+</div>
+
+<div id="app">
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Natale in famiglia</h1>
+      <p class="sub">Regali e pranzo di Natale</p>
+      <div class="me"><span id="hello"></span><span class="pin" id="myPin"></span></div>
+    </div>
+    <div class="count"><b id="days">–</b><span id="daysLbl">giorni a Natale</span></div>
+  </div>
+  <svg class="boxes" id="boxes" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
+</header>
+
+<div id="onb" class="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onbTitle">
+  <div class="onb-card">
+    <div class="dots" aria-hidden="true"><i id="d1"></i><i id="d2"></i><i id="d3"></i></div>
+    <div id="s1">
+      <h2 id="onbTitle">Natale in famiglia</h2>
+      <p>Questo Natale aiuta la tua famiglia: scrivi la tua lista dei desideri e lasciati ispirare da quelle degli altri per scegliere i tuoi regali.</p>
+      <form id="nameForm">
+        <label for="oName">Come ti chiami?</label>
+        <input id="oName" maxlength="40" required autocomplete="given-name" placeholder="Es. Gabriella">
+        <p class="note">Usa il nome con cui ti conosce la famiglia.</p>
+        <p class="err" id="nameErr" hidden>C’è già qualcuno con questo nome. Se sei tu e sei già entrato da un altro telefono, tocca “Sono già entrato” qui sotto.</p>
+        <button class="btn red" type="submit">Avanti</button>
+      </form>
+      <p style="margin:20px 0 0"><button class="link" type="button" id="backBtn">Sono già entrato da un altro telefono</button></p>
+    </div>
+    <div id="s1b" hidden>
+      <h2>Bentornato!</h2>
+      <p>Tocca il tuo nome e scrivi il tuo codice personale di 4 cifre. Lo trovi in alto nell’app, sotto il tuo nome, sul telefono che usavi prima.</p>
+      <div class="people" id="backList"></div>
+      <form id="pinForm" hidden>
+        <label for="pinIn" id="pinL">Il tuo codice</label>
+        <input id="pinIn" class="pinin" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]{4}" required>
+        <p class="err" id="pinErr" hidden>Il codice non è giusto. Riprova, oppure chiedi a chi organizza.</p>
+        <div class="acts"><button class="btn red" type="submit">Entra</button></div>
+      </form>
+      <p style="margin:20px 0 0"><button class="link" type="button" id="newBtn">No, è la prima volta che entro</button></p>
+    </div>
+    <div id="s2" hidden>
+      <h2 id="s2Title">Qual è il primo regalo che desideri?</h2>
+      <p>Scrivi una cosa che ti farebbe piacere ricevere. Se vuoi, aggiungi un link al negozio o una foto, così chi te lo regala trova quello giusto.</p>
+      <form id="oWish">
+        <label for="oText">Cosa vorresti</label>
+        <textarea id="oText" required maxlength="300" placeholder="Es. Sciarpa di lana blu"></textarea>
+        <label for="oLink">Link (facoltativo)</label>
+        <input id="oLink" type="text" inputmode="url" autocomplete="off" placeholder="https://…">
+        <label for="oImg">Foto (facoltativa)</label>
+        <input id="oImg" type="file" accept="image/*">
+        <div class="acts"><button class="btn red" type="submit" id="oSave">Aggiungi alla mia lista</button><button class="btn" type="button" id="oSkip">Lo faccio dopo</button></div>
+      </form>
+    </div>
+    <div id="s3" hidden>
+      <h2>Ecco fatto!</h2>
+      <p id="s3Text">Il tuo primo desiderio è nella lista. Puoi aggiungerne altri quando vuoi da “La mia lista”.</p>
+      <p>Questo è il tuo codice personale. Ti serve solo se un giorno apri l’app da un altro telefono: lo trovi sempre in alto, sotto il tuo nome.</p>
+      <div class="code" id="s3Pin"></div>
+      <p><b>Solo tu saprai cosa regali e a chi.</b></p>
+      <div class="acts"><button class="btn red" type="button" id="oFam">Guarda le liste della famiglia</button><button class="btn" type="button" id="oMore">Aggiungi un altro desiderio</button></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="banner" class="banner" hidden></div>
+  <div id="lunchNote" class="lnote" hidden></div>
+  <nav role="tablist">
+    <button role="tab" id="t-mia" aria-selected="true">La mia lista</button>
+    <button role="tab" id="t-fam" aria-selected="false"><span class="dl">Liste della famiglia</span><span class="dm">Famiglia</span></button>
+    <button role="tab" id="t-reg" aria-selected="false"><span class="dl">I regali che faccio</span><span class="dm">Regali che faccio</span></button>
+    <button role="tab" id="t-pranzo" aria-selected="false"><span class="dl">Pranzo di Natale</span><span class="dm">Pranzo</span></button>
+  </nav>
+
+  <section id="v-mia" class="cols two">
+    <div><h2>I miei desideri</h2><div id="myList" class="list"></div></div>
+    <form class="panel" id="wishForm">
+      <h2>Aggiungi un desiderio</h2>
+      <label for="wText">Cosa vorresti</label>
+      <textarea id="wText" required maxlength="300" placeholder="Es. Sciarpa di lana blu, taglia unica"></textarea>
+      <label for="wLink">Link (facoltativo)</label>
+      <input id="wLink" type="text" inputmode="url" autocomplete="off" placeholder="https://…">
+      <label for="wImg">Foto (facoltativa)</label>
+      <input id="wImg" type="file" accept="image/*">
+      <button class="btn red" type="submit" id="wSave" style="margin-top:20px">Aggiungi alla lista</button>
+    </form>
+  </section>
+
+  <section id="v-fam" class="cols" hidden>
+    <div>
+      <p class="note" id="famBudget"></p>
+      <div class="people" id="people"></div>
+      <div id="famList" class="list"></div>
+      <p class="note" id="famNote"></p>
+    </div>
+  </section>
+
+  <section id="v-reg" class="cols" hidden>
+    <div class="panel" id="budgetBox">
+      <h2>Il mio budget</h2>
+      <div class="sum"><div><b id="spent">0 €</b> <span id="ofBudget" class="note"></span></div><span id="left" class="note"></span></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <p class="note" style="margin:16px 0 0">Compila uno dei due campi, l’altro si calcola da solo.</p>
+      <div class="bfields">
+        <div><label for="bTot">Totale €</label><input id="bTot" type="number" min="0" step="1" inputmode="numeric" placeholder="Es. 300"></div>
+        <div><label for="bEach">A persona €</label><input id="bEach" type="number" min="0" step="1" inputmode="numeric" placeholder="Es. 50"></div>
+      </div>
+      <p class="note" id="bCount"></p>
+      <p class="note">Il budget e i costi li vedi solo tu.</p>
+    </div>
+    <div class="panel">
+      <h2>I regali che faccio</h2>
+      <div class="mine" id="mine"></div>
+    </div>
+  </section>
+
+  <section id="v-pranzo" class="lw" hidden>
+    <div id="lNews"></div>
+    <div id="lPlace"></div>
+    <div id="lRsvp"></div>
+    <div id="lMine"></div>
+    <div id="lBody"></div>
+    <div id="lAdmin"></div>
+  </section>
+</main>
+</div>
+
+<script>
+{
+const S={people:{},wishes:{},res:{},budgets:{},extras:{}};
+let db=null,uid=null,me=null,view='mia',famSel=null;
+const $=id=>document.getElementById(id);
+window.__fam={get me(){return me},get people(){return S.people},get days(){return DAYS},show:v=>show(v),on:null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&/^https:\/\//i.test(u)?u:'';
+const safeImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u)?u:'';
+const eur=n=>n?new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n):'';
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const uidsOf=p=>p?(Array.isArray(p.uids)?p.uids:[]):[];
+const newPin=()=>String(Math.floor(1000+Math.random()*9000));
+
+/* countdown */
+let DAYS=99;
+{const t=new Date(),y=t.getMonth()===11&&t.getDate()>25?t.getFullYear()+1:t.getFullYear();
+ const d=Math.round((new Date(y,11,25)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);DAYS=d;
+ $('days').textContent=d===0?'Oggi!':d;$('daysLbl').textContent=d===0?'Buon Natale':d===1?'giorno a Natale':'giorni a Natale';}
+
+/* wrapped boxes picture */
+{const s=$('boxes'),cols=['#c8102e','#e8b931','#f4f1ea','#2f7a55','#c8102e','#e8b931','#f4f1ea'];
+ const draw=()=>{const k=(s.clientHeight||110)/110,W=(s.clientWidth||800)/k,H=110;s.setAttribute('viewBox',`0 0 ${W} ${H}`);let x=-10,i=0,seed=7,out='';
+  while(x<W){seed=seed*16807%2147483647;const w=50+seed%60,h=36+seed%60,c=cols[i%cols.length],rb=c==='#c8102e'?'#e8b931':'#c8102e';
+   out+=`<rect x="${x}" y="${H-h}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x}" y="${H-h}" width="${w}" height="${h*.22}" fill="#000" opacity=".08"/><rect x="${x+w/2-4}" y="${H-h}" width="8" height="${h}" fill="${rb}"/><path d="M${x+w/2} ${H-h} q-14 -14 -18 -2 q6 6 18 2 q14 -14 18 -2 q-6 6 -18 2" fill="${rb}"/>`;
+   x+=w+6+seed%14;i++;}
+  s.innerHTML=out;};
+ const ro=new ResizeObserver(draw);ro.observe(s);}
+
+const flash=m=>{const b=$('banner');b.textContent=m;b.hidden=false;if(!$('onb').hidden)alertOnb(m);};
+const alertOnb=m=>{let e=document.getElementById('onbErr');if(!e){e=document.createElement('p');e.id='onbErr';e.className='err';document.querySelector('.onb-card').prepend(e);}e.textContent=m;};
+const save=async(col,id,data)=>{if(data===null)delete S[col][id];else S[col][id]=data;
+ if(!db){render();return;}
+ const ref=db.collection(col==='res'?'reservations':col).doc(id);
+ try{data===null?await ref.delete():await ref.set(data)}catch(e){flash('Non sono riuscita a salvare: '+(e&&e.message||'errore'));}};
+
+/* who is viewing: the person whose list of devices holds this device */
+let lastBud={B:0,each:0},ready=false,onbStep=0,onbId=null,backSel=null;
+function pickMe(){me=Object.keys(S.people).find(i=>uidsOf(S.people[i]).includes(uid))||null;
+ if(onbStep>=2&&onbId&&S.people[onbId])me=onbId;}
+function renderOnb(){const show=ready&&!!uid&&(!me||onbStep>=2);$('onb').hidden=!show;if(!show)return;
+ const st=onbStep||1;
+ $('s1').hidden=st!==1;$('s1b').hidden=st!==1.5;$('s2').hidden=st!==2;$('s3').hidden=st!==3;
+ for(const i of [1,2,3])$('d'+i).className=i<=Math.floor(st)?'on':'';
+ if(st===1.5){const ids=Object.keys(S.people).sort((a,b)=>S.people[a].name.localeCompare(S.people[b].name));
+  $('backList').innerHTML=ids.length?ids.map(i=>`<button class="chip" type="button" data-back-p="${esc(i)}" aria-pressed="${i===backSel}">${esc(S.people[i].name)}</button>`).join(''):'<p class="note">Non c’è ancora nessuno nell’app.</p>';
+  $('pinForm').hidden=!backSel;if(backSel&&S.people[backSel])$('pinL').textContent='Il codice di '+S.people[backSel].name;}
+ if(st===2&&S.people[me])$('s2Title').textContent=`Ciao ${S.people[me].name}! Qual è il primo regalo che desideri?`;
+ if(st===3&&S.people[me])$('s3Pin').textContent=S.people[me].pin||'';}
+
+/* don't redraw under someone's fingers while they type a figure or confirm a reservation */
+let hold=false,pending=false;
+const busy=()=>{const a=document.activeElement;return hold||(a&&a.tagName==='INPUT'&&a.type==='number');};
+function render(){if(busy()){pending=true;return;}pickMe();
+ const ids=Object.keys(S.people).sort((a,b)=>S.people[a].name.localeCompare(S.people[b].name));
+ renderOnb();
+ $('hello').textContent=me&&S.people[me]?'Ciao, '+S.people[me].name:'';
+ $('myPin').innerHTML=me&&S.people[me]&&S.people[me].pin?`Il tuo codice: <b>${esc(S.people[me].pin)}</b>`:'';
+ const wishes=Object.entries(S.wishes);
+ /* my list: never shows reservations */
+ const mine=wishes.filter(([,w])=>w.owner===me).sort((a,b)=>b[1].at-a[1].at);
+ $('myList').innerHTML=!me?'<div class="empty">Completa il primo accesso per scrivere la tua lista.</div>':
+  mine.length?mine.map(([id,w])=>card(id,w,`<button class="btn sm" data-del="${esc(id)}">Rimuovi</button>`)).join(''):'<div class="empty">La tua lista è vuota. Aggiungi il primo desiderio qui accanto.</div>';
+ $('wSave').disabled=!me;
+ /* family */
+ const others=ids.filter(i=>i!==me);
+ if(!others.includes(famSel))famSel=others[0]||null;
+ $('people').innerHTML=others.map(i=>{const n=wishes.filter(([wid,w])=>w.owner===i&&!S.res[wid]).length;
+  return `<button class="chip" data-p="${esc(i)}" aria-pressed="${i===famSel}">${esc(S.people[i].name)} · ${n}</button>`}).join('');
+ if(!others.length){$('famList').innerHTML=`<div class="empty big">${GIFT}<b>Nessuno ha ancora caricato un proprio desiderio</b><span>Ritorna tra un po’.</span></div>`;$('famNote').textContent='';}
+ else{const fl=wishes.filter(([id,w])=>w.owner===famSel&&!S.res[id]).sort((a,b)=>b[1].at-a[1].at);
+  $('famList').innerHTML=fl.length?fl.map(([id,w])=>card(id,w,me?`<button class="btn sm red" data-res="${esc(id)}">Lo regalo io</button>`:'')).join(''):famEmpty(famSel,wishes);
+  $('famNote').textContent=me?'Quando prenoti un regalo sparisce per tutti gli altri, e chi l’ha chiesto non saprà nulla.':'Completa il primo accesso per poter prenotare.';}
+ /* gifts I give, grouped by person, with my budget */
+ const my=Object.entries(S.res).filter(([,r])=>r.by===me);
+ const bud=(me&&S.budgets[me])||{},skip=bud.skip||{};
+ const fam=Object.keys(S.people).filter(i=>i!==me).sort((a,b)=>S.people[a].name.localeCompare(S.people[b].name));
+ const R=fam.filter(p=>!skip[p]),mode=bud.mode==='per'?'per':'total';
+ const each=mode==='per'?Number(bud.each)||0:(Number(bud.total)&&R.length?Math.floor(Number(bud.total)/R.length):0);
+ const B=mode==='per'?each*R.length:Number(bud.total)||0;
+ const pbOf=p=>skip[p]?0:each;
+ const items={};
+ my.forEach(([wid,r])=>{const w=S.wishes[wid],to=w&&S.people[w.owner]?w.owner:'_';(items[to]=items[to]||[]).push({col:'res',id:wid,text:w?w.text:'Questo desiderio è stato rimosso dalla lista',link:w?safeUrl(w.link):'',img:w?safeImg(w.img):'',cost:r.cost,status:r.status});});
+ Object.entries(S.extras).filter(([,x])=>x.by===me).sort((a,b)=>a[1].at-b[1].at).forEach(([id,x])=>{(items[x.to]=items[x.to]||[]).push({col:'extras',id,text:x.text,cost:x.cost,status:x.status,extra:true});});
+ const spent=Object.values(items).flat().reduce((a,x)=>a+(Number(x.cost)||0),0);
+ $('spent').textContent=eur(spent)||'0 €';
+ $('ofBudget').textContent=B?'spesi su '+eur(B):'spesi finora';
+ const over=B&&spent>B;$('left').className=over?'over-t':'note';
+ $('left').textContent=B?(over?'Hai superato di '+eur(spent-B):'Restano '+(eur(B-spent)||'0 €')):'';
+ $('barFill').style.width=B?Math.min(100,spent/B*100)+'%':'0';$('barFill').parentNode.classList.toggle('over',!!over);
+ if(document.activeElement!==$('bEach'))$('bEach').value=each||'';$('bEach').disabled=!me;
+ $('bCount').textContent=R.length?`Fai regali a ${R.length} ${R.length===1?'persona':'persone'}.`:'';
+ if(document.activeElement!==$('bTot'))$('bTot').value=B||'';
+ $('bTot').disabled=!me;
+ lastBud={B,each};
+ const rank=x=>x.status==='comprato'||x.status==='incartato'?1:0;
+ const stage=p=>skip[p]?3:!(items[p]||[]).length?0:(items[p].some(x=>!rank(x))?1:2);
+ const spentFor=p=>(items[p]||[]).reduce((a,x)=>a+(Number(x.cost)||0),0);
+ const row=x=>`<div class="it"><div class="ith">${x.img?`<img class="thumb" src="${esc(x.img)}" alt="" loading="lazy">`:''}<div class="tx"><div class="t">${esc(x.text)}${x.extra?' <span class="badge">fuori lista</span>':''}</div>${x.link?`<a class="lk" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.link.replace(/^https:\/\/(www\.)?/,'').slice(0,40))}</a>`:''}</div><button class="rm" data-rm="${esc(x.id)}" data-col="${x.col}">Rimuovi</button></div>
+    <div class="ctl"><span class="mini">€ <input type="number" min="0" step="1" inputmode="decimal" data-cost="${esc(x.id)}" data-col="${x.col}" value="${Number(x.cost)||''}" aria-label="Costo"></span><div class="seg">${['prenotato','comprato','incartato'].map(v=>`<button data-st="${esc(x.id)}" data-col="${x.col}" data-v="${v}" aria-pressed="${(x.status||'prenotato')===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}</div></div></div>`;
+ $('mine').innerHTML=!me?'<div class="empty">Completa il primo accesso.</div>':!fam.length?`<div class="empty big">${GIFT}<b>Ancora nessun familiare nell’app</b><span>Quando gli altri faranno il primo accesso, qui troverai un riquadro per ognuno.</span></div>`:
+  fam.map(p=>[p,stage(p)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]).concat(items._?['_']:[]).map(p=>{const name=p==='_'?null:S.people[p].name,its=(items[p]||[]).slice().sort((a,b)=>rank(a)-rank(b)),pb=pbOf(p),sp=spentFor(p),o=pb&&sp>pb;
+   const late=p!=='_'&&!skip[p]&&DAYS<=10&&!its.some(rank);
+   const head=`<div class="gh"><h3>${name?'Per '+esc(name):'Desideri rimossi'}</h3>${its.length?`<span class="${o?'over-t':'note'}">${eur(sp)||'0 €'}${pb?' su '+eur(pb):''}</span>`:''}</div>`;
+   if(p!=='_'&&skip[p]&&!its.length)return `<div class="grp off">${head}<p class="note">Quest’anno non fai un regalo a ${esc(name)}.</p><button class="btn sm" data-unskip="${esc(p)}">Ripensaci</button></div>`;
+   const body=its.length?its.map(row).join(''):`<div class="empty sm">Non hai ancora scelto un regalo, guarda la wishlist<div class="acts"><button class="btn sm red" data-goto="${esc(p)}">Guarda la wishlist</button><button class="btn sm" data-skip="${esc(p)}">Non faccio un regalo</button></div></div>`;
+   return `<div class="grp${late?' late':''}">${head}${late?`<p class="late-t">${DAYS===0?'È Natale':'Mancano '+DAYS+(DAYS===1?' giorno':' giorni')} e non hai ancora comprato un regalo.</p>`:''}${body}${p==='_'?'':`<div class="xslot" data-to="${esc(p)}"><button class="link" data-addx="${esc(p)}">+ Aggiungi un regalo fuori dalla wishlist</button></div>`}</div>`}).join('');
+ $('famBudget').textContent=me&&(B||spent)?`Il tuo budget: spesi ${eur(spent)||'0 €'}${B?' su '+eur(B):''}${over?', budget superato':''}`:'';
+ if(window.__fam.on)window.__fam.on();}
+
+const GIFT='<svg class="eg" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="3" fill="#c8102e"/><rect x="6" y="18" width="52" height="11" rx="3" fill="#a50d26"/><rect x="28" y="18" width="8" height="38" fill="#e8b931"/><path d="M32 18c-6-10-16-10-14-3 1 3 8 4 14 3zm0 0c6-10 16-10 14-3-1 3-8 4-14 3z" fill="#e8b931"/></svg>';
+function famEmpty(p,wishes){const n=esc(S.people[p].name);
+ if(!wishes.length)return `<div class="empty big">${GIFT}<b>Nessuno ha ancora caricato un proprio desiderio</b><span>Ritorna tra un po’.</span></div>`;
+ if(!wishes.some(([,w])=>w.owner===p))return `<div class="empty big">${GIFT}<b>${n} non ha ancora scritto un desiderio</b><span>Torna a dare un’occhiata più tardi, oppure guarda le liste degli altri.</span></div>`;
+ return `<div class="empty big">${GIFT}<b>Tutti i desideri di ${n} sono già stati scelti</b><span>Puoi comunque fare un regalo fuori dalla wishlist da “Regali che faccio”.</span></div>`;}
+function card(id,w,actions){const img=safeImg(w.img),link=safeUrl(w.link);
+ return `<article class="tag">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<div class="b"><div class="t">${esc(w.text)}</div>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link.replace(/^https:\/\/(www\.)?/,'').slice(0,48))}</a>`:''}<div class="row" data-row="${esc(id)}">${actions}</div></div></article>`;}
+
+/* tabs */
+const show=v=>{if(!['mia','fam','reg','pranzo'].includes(v))v='mia';view=v;for(const k of ['mia','fam','reg','pranzo']){$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)}ls.set('regali-tab',v);};
+for(const k of ['mia','fam','reg','pranzo'])$('t-'+k).onclick=()=>{show(k);window.scrollTo(0,0);};
+show(ls.get('regali-tab')||'mia');
+
+/* first access, step 1: the name (a new person) */
+$('nameForm').onsubmit=async e=>{e.preventDefault();if(!uid)return;const n=$('oName').value.trim().replace(/\s+/g,' ');if(!n)return;
+ const mineAlready=Object.keys(S.people).find(i=>uidsOf(S.people[i]).includes(uid));if(mineAlready){onbStep=0;render();return;}
+ const taken=Object.keys(S.people).find(i=>S.people[i].name.toLowerCase()===n.toLowerCase());if(taken){$('nameErr').hidden=false;return;}
+ const id=rid();onbId=id;onbStep=2;
+ await save('people',id,{name:n,uids:[uid],pin:newPin(),at:Date.now()});render();setTimeout(()=>$('oText').focus(),50);};
+$('oName').oninput=()=>{$('nameErr').hidden=true;};
+$('pinIn').oninput=()=>{$('pinErr').hidden=true;};
+/* step 1b: already entered from another phone */
+$('backBtn').onclick=()=>{onbStep=1.5;backSel=null;render();};
+$('newBtn').onclick=()=>{onbStep=0;backSel=null;render();};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-back-p]');if(!t)return;backSel=t.dataset.backP;$('pinErr').hidden=true;render();setTimeout(()=>$('pinIn').focus(),50);});
+$('pinForm').onsubmit=async e=>{e.preventDefault();const p=S.people[backSel];if(!p||!uid)return;
+ const dig=v=>String(v??'').normalize('NFKC').replace(/\D/g,'');
+ if(!dig(p.pin)||dig(p.pin)!==dig($('pinIn').value)){$('pinErr').hidden=false;return;}
+ const uids=uidsOf(p).includes(uid)?uidsOf(p):uidsOf(p).concat(uid);
+ $('pinIn').value='';onbStep=0;backSel=null;await save('people',Object.keys(S.people).find(i=>S.people[i]===p),{...p,uids});render();};
+/* step 2: the first wish */
+$('oWish').onsubmit=async e=>{e.preventDefault();const text=$('oText').value.trim();if(!text||!me)return;
+ const b=$('oSave');b.disabled=true;b.textContent='Salvo…';
+ await addWish(text,$('oLink').value,$('oImg').files[0]);
+ e.target.reset();b.disabled=false;b.textContent='Aggiungi alla mia lista';
+ $('s3Text').textContent='Il tuo primo desiderio è nella lista. Puoi aggiungerne altri quando vuoi da “La mia lista”.';onbStep=3;render();};
+$('oSkip').onclick=()=>{$('s3Text').textContent='Quando ti viene in mente un desiderio, puoi aggiungerlo da “La mia lista”.';onbStep=3;render();};
+/* step 3: where to go next */
+$('oFam').onclick=()=>{onbStep=0;show('fam');render();};
+$('oMore').onclick=()=>{onbStep=0;show('mia');render();setTimeout(()=>$('wText').focus(),50);};
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.p){famSel=t.dataset.p;render();}
+ else if(t.dataset.del){save('wishes',t.dataset.del,null);}
+ else if(t.dataset.res){const id=t.dataset.res,row=t.parentNode;
+  row.innerHTML=`<div class="ask"><label class="mini" style="margin:0">Quanto spendi? € <input type="number" min="0" step="1" inputmode="decimal" aria-label="Costo"></label><button class="btn sm red" data-conf="${esc(id)}">Conferma</button><button class="btn sm" data-back="1">No</button></div>`;
+  hold=true;row.querySelector('input').focus();}
+ else if(t.dataset.back){hold=false;render();}
+ else if(t.dataset.conf){const id=t.dataset.conf,cost=Number(t.parentNode.querySelector('input').value)||0;t.disabled=true;hold=false;
+  try{const s=await db.collection('reservations').doc(id).get();if(s.exists){flash('Qualcuno l’ha appena prenotato.');render();return;}}catch(e){}
+  await save('res',id,{by:me,status:'prenotato',cost,at:Date.now()});render();}
+ else if(t.dataset.st){const c=t.dataset.col==='extras'?'extras':'res',r=S[c][t.dataset.st];if(r)save(c,t.dataset.st,{...r,status:t.dataset.v});render();}
+ else if(t.dataset.rm){const c=t.dataset.col==='extras'?'extras':'res';save(c,t.dataset.rm,null);render();}
+ else if(t.dataset.goto){famSel=t.dataset.goto;show('fam');render();window.scrollTo(0,0);}
+ else if(t.dataset.skip||t.dataset.unskip){const p=t.dataset.skip||t.dataset.unskip,b={...(S.budgets[me]||{})};b.skip={...(b.skip||{}),[p]:!!t.dataset.skip};save('budgets',me,b);render();}
+ else if(t.dataset.addx){const slot=t.parentNode;hold=true;
+  slot.innerHTML=`<form class="xform"><label>Cosa hai regalato<input data-xt maxlength="200" required placeholder="Es. Profumo"></label><label>Costo €<input data-xc type="number" min="0" step="1" inputmode="decimal"></label><div class="acts"><button class="btn sm red" type="submit">Salva</button><button class="btn sm" type="button" data-back="1">Annulla</button></div></form>`;
+  const f=slot.querySelector('form');f.querySelector('[data-xt]').focus();
+  f.onsubmit=async ev=>{ev.preventDefault();const text=f.querySelector('[data-xt]').value.trim();if(!text)return;hold=false;
+   await save('extras',rid(),{by:me,to:slot.dataset.to,text,cost:Number(f.querySelector('[data-xc]').value)||0,status:'comprato',at:Date.now()});render();};}});
+
+/* costs and budgets: saved when the field is left */
+document.addEventListener('change',e=>{const t=e.target,v=Math.max(0,Number(t.value)||0);if(!me)return;
+ const b={...(S.budgets[me]||{})};
+ if(t.id==='bTot'){b.total=v;b.mode='total';save('budgets',me,b);}
+ else if(t.id==='bEach'){b.each=v;b.mode='per';save('budgets',me,b);}
+ else if(t.dataset.cost){const c=t.dataset.col==='extras'?'extras':'res',r=S[c][t.dataset.cost];if(r)save(c,t.dataset.cost,{...r,cost:v});}
+ else return;render();});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!busy()){pending=false;render();}},0));
+
+/* shrink a photo so it is light to store inside the database */
+const shrink=(f,max,q)=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+ c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',q))};im.onerror=ko;im.src=r.result};r.onerror=ko;r.readAsDataURL(f)});
+async function addWish(text,link,f){link=(link||'').trim();
+ if(link&&!/^https?:\/\//i.test(link))link='https://'+link;link=link.replace(/^http:/i,'https:');let img='';
+ try{if(f){img=await shrink(f,640,.8);if(img.length>300000)img=await shrink(f,480,.65);if(img.length>600000)img='';}}catch(x){img='';}
+ if(f&&!img)flash('Non sono riuscita a caricare la foto, il desiderio è salvato senza.');
+ await save('wishes',rid(),{owner:me,text,link,img,at:Date.now()});}
+$('wishForm').onsubmit=async e=>{e.preventDefault();if(!me)return;
+ const text=$('wText').value.trim();if(!text)return;
+ const btn=$('wSave');btn.disabled=true;btn.textContent='Salvo…';
+ await addWish(text,$('wLink').value,$('wImg').files[0]);
+ e.target.reset();btn.disabled=false;btn.textContent='Aggiungi alla lista';render();};
+
+render();
+(async()=>{const FB=await window.__fbReady;
+ if(FB.error){$('app').hidden=true;$('gate').hidden=false;if(FB.error!=='nolink'){$('gateT').textContent='Qualcosa non va';$('gateP').textContent='Non riesco a collegarmi. Controlla la connessione e riapri l’app. ('+FB.error+')';}return;}
+ db=FB.db;uid=FB.uid;
+ const to=setTimeout(()=>flash('Il caricamento sta richiedendo più del solito…'),10000);
+ for(const [col,key] of [['people','people'],['wishes','wishes'],['reservations','res'],['budgets','budgets'],['extras','extras']])
+  db.collection(col).onSnapshot(q=>{clearTimeout(to);const o={};q.docs.forEach(d=>{o[d.id]=d.data()});S[key]=o;if(col==='people')ready=true;render();},
+   err=>{clearTimeout(to);flash('Non riesco a leggere i dati condivisi ('+(err&&err.code||'errore')+').');});
+})();
+}
+</script>
+<script>
+{
+/* Pranzo di Natale.
+   lunchprops: proposals {kind:'want'|'bring',text,by,at}; lunch/info: {where,when,hosts,placeOk,placeAt,published,pubAt}; lunchmenu: {name,course,from,bringer,at}
+   meta/admin: {pid} the organiser, set once from the organiser link */
+const F=window.__fam,L={props:{},info:{},menu:{},likes:{},rsvp:{},admin:null};
+const COURSES=['Antipasti','Primi','Secondi','Contorni','Dolci','Altro'];
+let db=null,FB=null,metaLoaded=false,claiming=false,draftCourse={},rsvpOpen=false,saveT=null;
+const owner=()=>!!(L.admin&&F.me&&L.admin.pid===F.me);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nm=id=>F.people[id]&&F.people[id].name||'qualcuno';
+const COL={props:'lunchprops',menu:'lunchmenu',info:'lunch',likes:'lunchlikes',rsvp:'lunchrsvp'};
+const likers=pid=>Object.values(L.likes).filter(l=>l&&l.p===pid&&F.people[l.by]).map(l=>l.by);
+const HEART='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.9 1.2 5.3 3 1.4-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const showWhen=w=>/^\d{1,2}:\d{2}$/.test(w||'')?'ore '+w:w;
+const save=async(col,id,data)=>{if(col==='info')L.info=data||{};else if(data===null)delete L[col][id];else L[col][id]=data;
+ draw();if(!db)return;const ref=db.collection(COL[col]).doc(id);
+ try{data===null?await ref.delete():await ref.set(data)}catch(e){const b=$('banner');b.textContent='Non sono riuscita a salvare: '+(e&&e.message||'errore');b.hidden=false;}};
+
+const pub=()=>!!L.info.published;
+/* the table: one plate per person who said yes (and their +1), with an initial */
+const pic=()=>{const S=[];Object.entries(L.rsvp).filter(([id,r])=>F.people[id]&&r.go===true).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0]))).forEach(([id,r])=>{S.push(nm(id).trim().charAt(0).toUpperCase()||'?');if(r.plus)S.push((r.plusName||'').trim().charAt(0).toUpperCase()||'+');});
+ const side=Math.max(4,Math.ceil(S.length/2)),sp=64,W=side*sp+40,R=13;
+ let o=`<svg class="pic" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${S.length?S.length+' persone a tavola':'La tavola è ancora vuota'}"><rect x="20" y="16" width="${W-40}" height="72" rx="8" fill="#082a1f"/><rect x="20" y="12" width="${W-40}" height="72" rx="8" fill="#f4f1ea"/><rect x="20" y="42" width="${W-40}" height="12" fill="#c8102e"/>`;
+ for(let i=0;i<side-1;i++)o+=`<circle cx="${20+sp*(i+1)}" cy="48" r="4" fill="#e8b931"/>`;
+ for(let i=0;i<side*2;i++){const x=20+sp*(Math.floor(i/2)+.5),y=i%2?69:27,l=S[i];
+  o+=l===undefined?`<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#c9c3b5" stroke-width="1.5" stroke-dasharray="4 3"/>`:
+  `<circle cx="${x}" cy="${y+1.5}" r="${R}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#c8102e" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="#0f3d2e">${esc(l)}</text>`;}
+ return o+'</svg>';};
+const menuArr=()=>Object.entries(L.menu).sort((a,b)=>(COURSES.indexOf(a[1].course)-COURSES.indexOf(b[1].course))||a[1].at-b[1].at);
+const bringerOf=m=>m.bringer||(m.from&&L.props[m.from]&&L.props[m.from].kind==='bring'?L.props[m.from].by:'');
+const myBring=()=>{const me=F.me;return me?menuArr().filter(([,m])=>bringerOf(m)===me):[];};
+const myChosen=()=>{const me=F.me;return me?menuArr().filter(([,m])=>m.from&&L.props[m.from]&&L.props[m.from].by===me):[];};
+const placeOk=()=>!!L.info.placeOk;
+/* a notice is shown during the first opening of the app after it is sent, then never again on this device */
+const SID=String(Date.now())+Math.random();
+const fresh=k=>{const v=ls.get(k);if(!v){ls.set(k,SID);return true;}return v===SID;};
+const news=()=>{const n=[];if(!F.me)return n;if(placeOk()&&fresh('pranzo-n-place-'+(L.info.placeAt||0)))n.push('place');if(pub()&&fresh('pranzo-n-menu-'+(L.info.pubAt||0)))n.push('menu');return n;};
+
+/* the organiser link makes its first user the organiser, once */
+async function claim(){if(claiming||!FB||!FB.ownerClaim||!metaLoaded||L.admin||!F.me)return;claiming=true;
+ try{await db.collection('meta').doc('admin').set({pid:F.me,at:Date.now()});}catch(e){}}
+
+function draw(){const me=F.me,I=L.info,P=Object.entries(L.props).sort((a,b)=>a[1].at-b[1].at);claim();
+ const onTab=!$('v-pranzo').hidden,bring=myBring(),days=F.days,nw=news();
+ const tab=$('t-pranzo');if(tab){const d=tab.querySelector('.tdot');if(nw.length&&!d)tab.insertAdjacentHTML('beforeend','<i class="tdot" aria-label="novità"></i>');if(!nw.length&&d)d.remove();}
+ let note='';
+ if(pub()&&bring.length&&days<=7&&!onTab)note=`<span><b>Per il pranzo porti:</b> ${esc(bring.map(([,m])=>m.name).join(', '))}</span><button data-lgo="1">Dettagli</button>`;
+ /* announcement at the top of the app */
+ const chosen=myChosen();
+ const ann=nw.length?`<div class="news"><h2>${nw.length===2?'Luogo e menù sono decisi!':nw[0]==='place'?'Il luogo è deciso!':'Il menù è pronto!'}</h2>${nw.includes('place')?`<p>Il pranzo sarà: ${esc([I.where,showWhen(I.when)].filter(Boolean).join(', '))}.</p>`:''}${nw.includes('menu')?'<p>È stato scelto il menù di Natale.</p>':''}</div>`:'';
+ const ln=$('lunchNote');if(ann){ln.className='news top';ln.innerHTML=ann;}else{ln.className='lnote';ln.innerHTML=note;}ln.hidden=!(ann||note);
+ /* place */
+ const facts=[['Dove',I.where],['Si inizia',showWhen(I.when)],['Chi ospita',I.hosts]].filter(f=>f[1]);
+ $('lPlace').innerHTML=placeOk()&&facts.length?`<div class="place">${pic()}<div class="b"><h2>Pranzo di Natale</h2><dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>`:
+  `<div class="place empty-p">${pic()}<div class="b"><b>Il luogo del pranzo non è ancora deciso</b>Appena sapremo dove, a che ora e chi ospita, lo troverai qui insieme al menù.</div></div>`;
+ drawRsvp();
+ /* reminder: what I bring and which of my ideas made it */
+ $('lMine').innerHTML=pub()&&me&&(bring.length||chosen.length)?`<div class="remind"><h3>Promemoria per te</h3>${bring.length?`<p style="margin:0 0 4px">Ricordati di portare:</p><ul>${bring.map(([,m])=>`<li><b>${esc(m.name)}</b> <span class="note">(${esc(m.course)})</span></li>`).join('')}</ul>`:''}${chosen.filter(c=>!bring.includes(c)).length?`<p style="margin:8px 0 0">Nel menù c’è una tua proposta: ${esc(chosen.filter(c=>!bring.includes(c)).map(([,m])=>m.name).join(', '))}.</p>`:''}</div>`:'';
+ /* body: proposals before publication, the menu after */
+ if(pub()){const M=menuArr();
+  $('lBody').innerHTML=`<div class="panel"><h2>Il menù di Natale</h2>${M.length?COURSES.map(c=>{const it=M.filter(([,m])=>m.course===c);return it.length?`<div class="course">${c}</div>`+it.map(([,m])=>{const b=bringerOf(m),p=m.from&&L.props[m.from];
+   return `<div class="md"><div class="n">${esc(m.name)}${p&&p.by===me?'<span class="chosen">tua proposta</span>':''}</div><span></span><div class="by">${b?`Lo porta ${b===me?'<b>tu</b>':esc(nm(b))}`:''}${b&&p?' · ':''}${p?`Proposto da ${p.by===me?'te':esc(nm(p.by))}`:''}</div></div>`}).join(''):''}).join(''):'<p class="note">Il menù è vuoto.</p>'}</div>`;}
+ else{const col=(kind,title,hint,ph)=>{const it=P.filter(([,p])=>p.kind===kind);
+   return `<div class="panel"><h2>${title}</h2><p class="note">${hint}</p><div class="props">${it.length?it.map(([id,p])=>`<div class="pr"><div><div class="t">${esc(p.text)}${p.by===me?'<span class="youbadge">tu</span>':''}</div><div class="by">${kind==='want'?'Lo vorrebbe':'Lo porta'} <b>${p.by===me?'tu':esc(nm(p.by))}</b></div></div><div class="pa">${(()=>{const lk=likers(id),mine=lk.includes(me);return p.by===me||!me?(lk.length?`<span class="like" title="Mi piace">${HEART} ${lk.length}</span>`:''):`<button class="like" data-like="${esc(id)}" aria-pressed="${mine}" aria-label="Mi piace">${HEART} ${lk.length||''}</button>`})()}${p.by===me||owner()?`<button class="rm" data-lrm="${esc(id)}">Rimuovi</button>`:''}</div></div>`).join(''):`<div class="empty sm">${kind==='want'?'Nessuno ha ancora proposto un piatto.':'Nessuno ha ancora detto cosa porta.'}</div>`}</div>
+   ${me?`<form class="addp" data-lkind="${kind}"><input maxlength="80" required placeholder="${ph}" aria-label="${title}"><button class="btn red">Aggiungi</button></form>`:''}</div>`;};
+  const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&$('lBody').contains(ae)&&ae.value)return drawAdmin();
+  $('lBody').innerHTML=`<div class="lw2">${col('want','Cibi che vorrei','Cosa ti piacerebbe trovare a tavola? Tutti vedono le proposte e chi le ha fatte.','Es. Tortellini in brodo')+col('bring','Cibi che porterò','Cosa pensi di preparare o portare tu?','Es. Tiramisù')}</div>`;}
+ drawAdmin();}
+
+function drawRsvp(){const me=F.me,box=$('lRsvp');if(!box)return;
+ const ae=document.activeElement;if(ae&&box.contains(ae)&&ae.tagName==='INPUT'&&ae.type!=='checkbox')return;
+ const R=Object.entries(L.rsvp).filter(([id])=>F.people[id]),yes=R.filter(([,r])=>r.go===true).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0]))),no=R.filter(([,r])=>r.go===false);
+ const tot=yes.reduce((a,[,r])=>a+1+(r.plus?1:0),0),r=me&&L.rsvp[me]||{};
+ const who=yes.map(([id,x])=>esc(nm(id))+(x.plus?' +1'+(x.plusName?' ('+esc(x.plusName)+')':''):'')).join(', ');
+ const miss=Object.keys(F.people).filter(i=>!L.rsvp[i]||typeof L.rsvp[i].go!=='boolean').length;
+ if(me&&typeof r.go==='boolean'&&!rsvpOpen){box.innerHTML=`<button class="rsvp-c" data-ropen="1"><span><b>Ci sarai?</b> ${r.go?'Sì'+(r.plus?', con +1'+(r.plusName?' ('+esc(r.plusName)+')':''):''):'No'}</span><span class="note">${tot} a tavola · Modifica</span></button>`;return;}
+ box.innerHTML=`<div class="panel rsvp"><h2>Ci sarai?</h2>${me?`<div class="rrow"><div class="seg big"><button data-go="1" aria-pressed="${r.go===true}">Sì</button><button data-go="0" aria-pressed="${r.go===false}">No</button></div>${r.go===true?`<label class="ck"><input type="checkbox" data-plus="1" ${r.plus?'checked':''}> Porto un +1</label>`:''}</div>
+ ${r.go===true?`<div class="plus1">${r.plus?`<form class="addp" id="plusF"><input maxlength="40" value="${esc(r.plusName||'')}" placeholder="Chi porti? (facoltativo)" aria-label="Nome del +1"><button class="btn sm">Salva</button></form>`:''}</div>`:''}`:''}
+ <p class="note" style="margin-top:12px">${tot?`<b style="color:var(--ink)">${tot} ${tot===1?'persona':'persone'} a tavola:</b> ${who}`:'Nessuno ha ancora confermato.'}${no.length?` · ${no.length} non ${no.length===1?'viene':'vengono'}`:''}${miss?` · ${miss} senza risposta`:''}</p></div>`;}
+
+function drawAdmin(){const box=$('lAdmin');if(!owner()){box.innerHTML='';return;}
+ if(box.contains(document.activeElement)&&document.activeElement.matches('input:not([type=checkbox])'))return;
+ const I=L.info,M=menuArr(),inMenu=new Set(M.map(([,m])=>m.from).filter(Boolean)),P=Object.entries(L.props).filter(([id])=>!inMenu.has(id)).sort((a,b)=>(likers(b[0]).length-likers(a[0]).length)||a[1].at-b[1].at);
+ const people=Object.keys(F.people).sort((a,b)=>nm(a).localeCompare(nm(b)));
+ const pSel=(v,attr)=>`<select ${attr} aria-label="Chi lo porta"><option value="">Nessuno</option>${people.map(i=>`<option value="${esc(i)}" ${v===i?'selected':''}>${esc(nm(i))}</option>`).join('')}</select>`;
+ const cSel=(v,attr)=>`<select ${attr} aria-label="Portata">${COURSES.map(c=>`<option ${v===c?'selected':''}>${c}</option>`).join('')}</select>`;
+ const ready=M.length>0;
+ box.innerHTML=`<div class="panel admin"><h2>Organizza il pranzo<small>Questo riquadro lo vedi solo tu.</small></h2>
+ <form id="lInfo"><div class="ag"><label>Dove<input name="where" maxlength="80" value="${esc(I.where||'')}" placeholder="Es. a casa della nonna"></label><label>Ora di inizio<input name="when" type="time" value="${esc(I.when||'')}"></label><label>Chi ospita<input name="hosts" maxlength="80" value="${esc(I.hosts||'')}" placeholder="Es. nonna Pina e nonno Gino"></label></div></form><div class="pub" style="margin-top:12px">${placeOk()?`<span class="note">Luogo confermato e inviato a tutti. Se lo cambi, si aggiorna subito.</span><button class="btn sm" data-lplace="0">Annulla conferma</button>`:`<button class="btn red" data-lplace="1" ${I.where&&I.when?'':'disabled'}>Conferma il luogo</button><span class="note">${I.where&&I.when?'Tutti riceveranno l’avviso con luogo e ora.':'Scrivi dove e a che ora inizia: si salva da solo.'}</span>`}</div>
+ <h3 class="h3">Il menù${M.length?` (${M.length})`:''}</h3>
+ ${M.length?M.map(([id,m])=>{const p=m.from&&L.props[m.from];return `<div class="am"><div><div class="t">${esc(m.name)}</div><div class="note">${p?`Proposta di ${esc(nm(p.by))}${likers(m.from).length?` · ${likers(m.from).length} like`:''}`:'Piatto aggiunto da te'}</div></div><button class="rm" data-mrm="${esc(id)}">Rimuovi</button><div class="ctl" style="grid-column:1/-1;justify-content:flex-start">${cSel(m.course,`data-mc="${esc(id)}"`)}${pSel(bringerOf(m),`data-mb="${esc(id)}"`)}</div></div>`}).join(''):'<p class="note">Il menù è ancora vuoto: scegli tra le proposte o aggiungi un piatto nuovo.</p>'}
+ <h3 class="h3">Scegli tra le proposte</h3>
+ ${P.length?P.map(([id,p])=>`<div class="am"><div><div class="t">${esc(p.text)}</div><div class="note">${p.kind==='want'?'Lo vorrebbe':'Lo porta'} ${esc(nm(p.by))}</div>${(()=>{const lk=likers(id);return `<div class="likes">${HEART} ${lk.length?`${lk.length} · piace a ${esc(lk.map(nm).join(', '))}`:'nessun like'}</div>`})()}</div><div class="ctl">${cSel(draftCourse[id]||'Primi',`data-dc="${esc(id)}"`)}<button class="btn sm red" data-madd="${esc(id)}">Metti nel menù</button></div></div>`).join(''):'<p class="note">Nessuna proposta da scegliere.</p>'}
+ <h3 class="h3">Aggiungi un piatto nuovo</h3>
+ <form id="lNew"><div class="ag"><label>Piatto<input name="name" maxlength="80" required placeholder="Es. Cappone ripieno"></label><label>Portata${cSel('Secondi','name="course"')}</label><label>Chi lo porta${pSel('','name="bringer"')}</label></div><div class="acts"><button class="btn sm">Aggiungi al menù</button></div></form>
+ <div class="pub">${pub()?`<span class="note">Il menù è pubblicato: tutti lo vedono.</span><button class="btn sm" data-lunpub="1">Torna alle proposte</button>`:`<button class="btn red" data-lpub="1" ${ready?'':'disabled'}>Pubblica il menù</button><span class="note">${ready?'Tutti riceveranno l’avviso e le proposte lasceranno il posto al menù.':'Per pubblicare serve almeno un piatto nel menù.'}</span>`}</div></div>`;}
+
+document.addEventListener('submit',e=>{const f=e.target;
+ if(f.id==='plusF'){e.preventDefault();const r=L.rsvp[F.me]||{};const v=f.querySelector('input').value.trim();document.activeElement.blur();save('rsvp',F.me,{...r,plusName:v,at:Date.now()});}
+ else if(f.dataset.lkind){e.preventDefault();const i=f.querySelector('input'),text=i.value.trim();if(!text||!F.me)return;i.value='';i.blur();save('props',rid(),{kind:f.dataset.lkind,text,by:F.me,at:Date.now()});}
+ else if(f.id==='lInfo'){e.preventDefault();document.activeElement.blur();}
+ else if(f.id==='lNew'){e.preventDefault();const n=f.elements.namedItem('name').value.trim();if(!n)return;const d={name:n,course:f.course.value,from:'',bringer:f.bringer.value,at:Date.now()};document.activeElement.blur();save('menu',rid(),d);}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.getAttribute('role')==='tab'){rsvpOpen=false;setTimeout(draw,0);return;}
+ if(d.ropen){rsvpOpen=true;draw();return;}
+ if(d.lplace){save('info','info',{...L.info,placeOk:d.lplace==='1',placeAt:d.lplace==='1'?Date.now():(L.info.placeAt||0)});return;}
+ if(d.go){if(!F.me)return;rsvpOpen=true;const r=L.rsvp[F.me]||{},go=d.go==='1';save('rsvp',F.me,{...r,go,plus:go?!!r.plus:false,plusName:go?(r.plusName||''):'',at:Date.now()});}
+ else if(d.like){if(!F.me)return;const k=d.like+'__'+F.me;save('likes',k,L.likes[k]?null:{p:d.like,by:F.me,at:Date.now()});}
+ else if(d.lrm){save('props',d.lrm,null);}
+ else if(d.mrm)save('menu',d.mrm,null);
+ else if(d.madd){const p=L.props[d.madd];if(p)save('menu',rid(),{name:p.text,course:draftCourse[d.madd]||'Primi',from:d.madd,bringer:p.kind==='bring'?p.by:'',at:Date.now()});}
+ else if(d.lpub)save('info','info',{...L.info,published:true,pubAt:Date.now()});
+ else if(d.lunpub)save('info','info',{...L.info,published:false});
+ else if(d.lgo){F.show('pranzo');window.scrollTo(0,0);draw();}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.plus&&F.me){const r=L.rsvp[F.me]||{};save('rsvp',F.me,{...r,plus:t.checked,plusName:t.checked?(r.plusName||''):'',at:Date.now()});}
+ else if(d.dc)draftCourse[d.dc]=t.value;
+ else if(d.mc&&L.menu[d.mc])save('menu',d.mc,{...L.menu[d.mc],course:t.value});
+ else if(d.mb&&L.menu[d.mb])save('menu',d.mb,{...L.menu[d.mb],bringer:t.value});});
+
+const saveInfo=()=>{const f=$('lInfo');if(!f)return;const d={...L.info,where:f.where.value.trim(),when:f.when.value.trim(),hosts:f.hosts.value.trim()};if(d.where===(L.info.where||'')&&d.when===(L.info.when||'')&&d.hosts===(L.info.hosts||''))return;save('info','info',d);};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#lInfo')){clearTimeout(saveT);saveT=setTimeout(saveInfo,700);}});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#lInfo'))setTimeout(()=>{clearTimeout(saveT);saveInfo();draw();},0);});
+
+F.on=draw;draw();
+(async()=>{FB=await window.__fbReady;if(FB.error)return;db=FB.db;
+ for(const [col,key] of [['lunchprops','props'],['lunchmenu','menu'],['lunch','info'],['lunchlikes','likes'],['lunchrsvp','rsvp'],['meta','meta']])
+  db.collection(col).onSnapshot(q=>{const o={};q.docs.forEach(x=>{o[x.id]=x.data()});
+   if(key==='info')L.info=o.info||{};else if(key==='meta'){L.admin=o.admin||null;metaLoaded=true;}else L[key]=o;draw();},()=>{});
+})();
+}
+</script>
+
+<script type="module">
+/* Firebase: anonymous sign-in (no account), data under fam/<family code>/... */
+const CONFIG={
+  apiKey:"AIzaSyBWugRBahSgMl6OC7lGP2XWChfqFWplfDE",
+  authDomain:"natale-in-famiglia.firebaseapp.com",
+  projectId:"natale-in-famiglia",
+  storageBucket:"natale-in-famiglia.firebasestorage.app",
+  messagingSenderId:"480804191392",
+  appId:"1:480804191392:web:b253757307eecc3d969dc5"
+};
+const V='10.12.2';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const done=window.__fbResolve;
+/* the family code arrives with the link (?f=...) and is remembered on this device */
+const q=new URLSearchParams(location.search);
+let fam=(q.get('f')||'').replace(/[^a-z0-9]/gi,'');
+if(fam)ls.set('natale-fam',fam);else fam=ls.get('natale-fam')||'';
+const ownerClaim=q.get('o')==='1';
+(async()=>{
+ if(window.__fakeFB){done({...await window.__fakeFB(fam),ownerClaim});return;}
+ if(!fam){done({error:'nolink'});return;}
+ try{
+  const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const {getAuth,signInAnonymously,onAuthStateChanged,setPersistence,browserLocalPersistence}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const fs=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app=initializeApp(CONFIG),auth=getAuth(app);
+  await setPersistence(auth,browserLocalPersistence).catch(()=>{});
+  const user=await new Promise((ok,ko)=>{const stop=onAuthStateChanged(auth,u=>{if(u){stop();ok(u);}else signInAnonymously(auth).catch(ko);},ko);});
+  const store=fs.getFirestore(app);
+  const clean=d=>JSON.parse(JSON.stringify(d));
+  const db={collection:name=>({
+   doc:id=>{const r=fs.doc(store,'fam',fam,name,id);return{
+    set:d=>fs.setDoc(r,clean(d)),delete:()=>fs.deleteDoc(r),
+    get:async()=>{const s=await fs.getDoc(r);return{exists:s.exists(),data:()=>s.data()};}};},
+   onSnapshot:(cb,err)=>fs.onSnapshot(fs.collection(store,'fam',fam,name),cb,err)})};
+  done({db,uid:user.uid,ownerClaim});
+ }catch(e){done({error:(e&&(e.code||e.message))||'errore'});}
+})();
+</script>
+</body></html>
